@@ -1,8 +1,7 @@
-version: '2.1'
-
 services:
   runeclan_discord_bot:
     image: riccardorestagno/runeclan_discord_bot
+    build: .
     restart: unless-stopped
     env_file: .env
     volumes:

@@ -1,64 +1,81 @@
-RuneClan Discord Bot
+RunePixels Discord Bot
 =====================
 
 Description
 ===========
 
-A discord bot that uses BeautifulSoup to gather clan information from https://www.runeclan.com and posts the requested information 
+A discord bot that gathers clan information from https://runepixels.com and posts the requested information 
 on the chat channel that the command was sent to.
+
+RunePixels pages are built in the browser by JavaScript, so their HTML has no data to scrape. The bot reads the same public
+JSON API that the website uses (https://api.runepixels.com) instead. The API is undocumented, so it may change without notice. 
+All calls to it are in `runeclanbot/runepixels.py`.
 
 
 Dependencies
 =================
-Supported Python versions: 3.6.0+ 
+Supported Python versions: 3.11+ 
 
-- BeautifulSoup4 (https://www.crummy.com/software/BeautifulSoup/)
-- discord.py (https://pypi.python.org/pypi/discord.py/) 
+- aiohttp (https://pypi.org/project/aiohttp/)
+- discord.py 2.4+ (https://pypi.org/project/discord.py/) 
 
 
 Usage
 =======
 
-Add RuneClan bot to your discord server: https://discordapp.com/oauth2/authorize?client_id=292458395280080907&scope=bot&permissions=0
+Add the bot to your discord server: https://discord.com/oauth2/authorize?client_id=292458395280080907&scope=bot+applications.commands&permissions=0
 
-Sample usage: http://imgur.com/a/1ouSX
+To run the bot yourself, set the `RUNECLANBOT_TOKEN` environment variable to your bot's token, then:
+
+```
+pip install -r requirements.txt
+cd runeclanbot
+python runeclanbot.py
+```
+
+Or with Docker, put `RUNECLANBOT_TOKEN=<token>` in a `.env` file, then:
+
+- `scripts/start.ps1` updates the bot to the latest published image and starts it. `scripts/stop.ps1` stops it.
+- `docker-compose up -d --build` builds and starts the bot from the code in this folder.
+- `docker-compose build` followed by `docker-compose push` publishes a new image.
 
 
 List of Commands
 =================
 
-`!help`: Prints the list of commands below. 
+`/help`: Lists the commands below. 
 
 &nbsp;
 
-`!setclan [Clan Name]`: Sets the clan you wish to search for on runeclan.
+`/setclan [clan]`: Sets the clan you wish to search for on RunePixels.
 
-`!removeclan`: Removes the clan association from the Discord server.
+`/removeclan`: Removes the clan association from the Discord server.
 
 &nbsp;
 
-`!hiscores top [x]`: Prints clans overall hiscores. (default: top 15)
+`/hiscores [top] [skill]`: Shows the clan's hiscores. (default: top 15, overall)
 
-`!today's hiscores top [x]`: Prints clans overall hiscores for today. (default: top 10)
+`/todays-hiscores [top] [skill]`: Shows who gained the most xp today. (default: top 10, overall)
 
-`!competitions`: Lists the currently active competitions on RuneClan.
+`/competitions list`: Lists the clan's active competitions.
 
-`!competitions hiscores top [x]`: Shows the hiscores for all active clan competitions. (default: top 5 for each skill) 
+`/competitions hiscores [top]`: Shows the leaders of every active competition. (default: top 5 for each competition) 
 
-`!competitions time`: Tell you how much time is remaining in the active competitions listed on RuneClan.
+`/competitions time`: Shows when the active competitions end.
 
-`!clan info`: Prints the clan info listed on RuneClan .
+`/clan-info`: Shows the clan's profile.
 
-`!key ranks`: Lists the clans key ranks.
+`/key-ranks`: Lists the clan's highest ranked members.
 
-`!events top [x]`: Prints the clan event log as seen on RuneClan. (default: 10 most recent)
+`/events [top]`: Shows who recently joined, left or changed rank. (default: 10 most recent)
 
-`!achievements top [x]`: Prints the clan achievement log as seen on RuneClan. (default: 10 most recent)
+`/achievements [top]`: Shows the members' most recent achievements. (default: 10 most recent)
 
 &nbsp;
 #### Things to note:
-  1. The `top [x]` feature is optional, and the default value is used if not entered.
-  2. This bot does not work in private chat.
+  1. The `top` and `skill` options are optional, and the default value is used if not entered.
+  2. Apart from `/help`, the commands do not work in private chat.
+  3. A RunePixels day starts at 05:00 UTC, which is when today's hiscores reset.
 
   
 Author
